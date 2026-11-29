@@ -19,7 +19,7 @@ A web-based Python Code Analyzer built using Django that allows users to submit 
 
 ## Project Structure
 
-```text
+->text
 Analyzer/
 ├── analyzer/
 │   ├── code_analyzer.py
@@ -30,7 +30,7 @@ Analyzer/
 ├── config/
 ├── manage.py
 └── .gitignore
-```
+
 
 ## How to Run
 
@@ -40,10 +40,13 @@ Analyzer/
 4. Run database migrations.
 5. Start the development server.
 
-```bash
+->bash
 python manage.py migrate
 python manage.py runserver
-```
+
+## Application Screenshot
+
+![Analyzer Screenshot](analyzer-screenshot.png)
 
 Open the development server URL in your browser.
 
