@@ -1,0 +1,52 @@
+# Analyzer – Python Code Analysis Tool
+
+A web-based Python Code Analyzer built using Django that allows users to submit Python code and analyze it through a simple interface.
+
+## Features
+
+- Submit Python code for analysis
+- Analyze code using a custom analysis module
+- View analysis results
+- View detailed analysis information
+- Maintain analysis history
+
+## Technologies Used
+
+- Python
+- Django
+- HTML
+- SQLite
+
+## Project Structure
+
+```text
+Analyzer/
+├── analyzer/
+│   ├── code_analyzer.py
+│   ├── models.py
+│   ├── views.py
+│   ├── urls.py
+│   └── templates/
+├── config/
+├── manage.py
+└── .gitignore
+```
+
+## How to Run
+
+1. Clone the repository.
+2. Create and activate a virtual environment.
+3. Install Django.
+4. Run database migrations.
+5. Start the development server.
+
+```bash
+python manage.py migrate
+python manage.py runserver
+```
+
+Open the development server URL in your browser.
+
+## Purpose
+
+This project was developed to practice Python programming, Django web development, application structure, and code analysis logic.
