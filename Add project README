@@ -44,11 +44,15 @@ Analyzer/
 python manage.py migrate
 python manage.py runserver
 
-## Application Screenshot
+## Application Screenshots
 
-![Analyzer Screenshot](analyzer-screenshot.png)
+### Code Analysis Interface
 
-Open the development server URL in your browser.
+![Analyzer Screenshot 1](Screenshot%202026-11-29%20195602.png)
+
+### Analysis Results
+
+![Analyzer Screenshot 2](Screenshot%202026-11-29%20195636.png)
 
 ## Purpose
 
