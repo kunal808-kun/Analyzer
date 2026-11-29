@@ -46,13 +46,9 @@ python manage.py runserver
 
 ## Application Screenshots
 
-### Code Analysis Interface
+![Analyzer Screenshot 1](./Screenshot%202026-11-29%20195602.png)
 
-![Analyzer Screenshot 1](Screenshot%202026-11-29%20195602.png)
-
-### Analysis Results
-
-![Analyzer Screenshot 2](Screenshot%202026-11-29%20195636.png)
+![Analyzer Screenshot 2](./Screenshot%202026-11-29%20195636.png)
 
 ## Purpose
 
