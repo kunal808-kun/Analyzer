@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PyInspect - Analysis Details</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1020;
+            color: #e5e7eb;
+            padding: 35px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            margin: 20px 0;
+        }
+
+        .card {
+            background: #151e32;
+            border: 1px solid #263149;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 20px;
+        }
+
+        .back-link {
+            color: #a78bfa;
+            text-decoration: none;
+        }
+
+        .code {
+            background: #0b1222;
+            padding: 18px;
+            border-radius: 8px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            color: #c4b5fd;
+            margin-top: 15px;
+        }
+
+        .issue {
+            padding: 12px;
+            margin-top: 12px;
+            background: #0b1222;
+            border-radius: 8px;
+        }
+
+        .High { color: #f87171; }
+        .Medium { color: #fbbf24; }
+        .Low { color: #60a5fa; }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <a href="{% url 'analysis_history' %}" class="back-link">
+        ← Back to History
+    </a>
+
+    <h1>Analysis #{{ record.id }}</h1>
+
+    <div class="card">
+        <h3>Analysis Information</h3>
+        <p>Language: {{ record.language|title }}</p>
+        <p>Date: {{ record.created_at|date:"d M Y, h:i A" }}</p>
+        <p>Total Issues: {{ record.total_issues }}</p>
+        <p>
+        Status:
+            <strong>{{ record.status }}</strong>
+        </p>
+        <p>High: {{ record.high_count }}</p>
+        <p>Medium: {{ record.medium_count }}</p>
+        <p>Low: {{ record.low_count }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Submitted Source Code</h3>
+        <pre class="code">{{ record.source_code }}</pre>
+    </div>
+
+    <div class="card">
+        <h3>Analysis Findings</h3>
+
+        <div class="card">
+    <h3>Analysis Findings</h3>
+
+    {% if syntax_error_message %}
+        <div class="issue">
+            <strong class="High">SYNTAX ERROR</strong>
+            <p>{{ syntax_error_message }}</p>
+        </div>
+
+    {% elif issue_details %}
+        {% for issue in issue_details %}
+            <div class="issue">
+                <strong class="{{ issue.severity }}">
+                    {{ issue.severity }}
+                </strong>
+                <p>{{ issue.message }}</p>
+            </div>
+        {% endfor %}
+
+    {% else %}
+        <p>No issues found!</p>
+    {% endif %}
+</div>
+    </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,738 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PyInspect | Code Intelligence</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #0b0d14;
+            color: #e6e8f0;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            background: #10131d;
+            border-right: 1px solid #242838;
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 25px;
+            font-weight: 700;
+            color: #ffffff;
+            padding: 0 12px 38px;
+        }
+
+        .brand span {
+            color: #9879ff;
+        }
+
+        .menu-label {
+            color: #737b91;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 0 12px;
+            margin-bottom: 14px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            color: #9299ac;
+            padding: 13px 14px;
+            border-radius: 8px;
+            margin-bottom: 7px;
+            font-size: 14px;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #211b38;
+            color: #bba5ff;
+        }
+
+        .nav-icon {
+            font-size: 17px;
+            width: 22px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding: 18px 12px 0;
+            border-top: 1px solid #242838;
+        }
+
+        .sidebar-bottom p {
+            color: #777f94;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 32px 40px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .breadcrumb {
+            color: #8b92a6;
+            font-size: 13px;
+        }
+
+        .breadcrumb span {
+            color: #ffffff;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #30234e;
+            color: #c4adff;
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+        }
+
+        .profile-name {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .profile-role {
+            color: #858da2;
+            font-size: 11px;
+            margin-top: 3px;
+        }
+
+        .welcome {
+            margin-bottom: 28px;
+        }
+
+        .welcome h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 30px;
+            margin-bottom: 9px;
+        }
+
+        .welcome p {
+            color: #9299ac;
+            font-size: 14px;
+        }
+
+        /* Dashboard Statistics */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: #141824;
+            border: 1px solid #262b3c;
+            border-radius: 12px;
+            padding: 21px;
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .stat-title {
+            color: #969db0;
+            font-size: 13px;
+        }
+
+        .stat-icon {
+            background: #28203e;
+            color: #b69aff;
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            border-radius: 8px;
+        }
+
+        .stat-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 29px;
+            font-weight: 700;
+        }
+
+        .stat-note {
+            color: #858da2;
+            font-size: 11px;
+            margin-top: 7px;
+        }
+
+        .workspace {
+            background: #141824;
+            border: 1px solid #262b3c;
+            border-radius: 13px;
+            overflow: hidden;
+        }
+
+        .workspace-header {
+            padding: 21px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #262b3c;
+        }
+
+        .workspace-header h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 17px;
+        }
+
+        .workspace-header p {
+            font-size: 12px;
+            color: #8991a5;
+            margin-top: 5px;
+        }
+
+        .status {
+            color: #69dca4;
+            background: #153128;
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+        }
+
+        .form-area {
+            padding: 24px;
+        }
+
+        .form-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 13px;
+            gap: 15px;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        select {
+            background: #1b2030;
+            color: #e6e8f0;
+            border: 1px solid #343b50;
+            padding: 10px 14px;
+            border-radius: 7px;
+            font-size: 13px;
+            outline: none;
+        }
+
+        textarea {
+            display: block;
+            width: 100%;
+            min-height: 310px;
+            resize: vertical;
+            background: #0d111b;
+            color: #d7dcef;
+            border: 1px solid #30364a;
+            border-radius: 9px;
+            padding: 20px;
+            font-family: Consolas, monospace;
+            font-size: 13px;
+            line-height: 1.8;
+            outline: none;
+            tab-size: 4;
+        }
+
+        textarea:focus {
+            border-color: #8d70e8;
+        }
+
+        textarea::placeholder {
+            color: #616b82;
+        }
+
+        .editor-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            gap: 15px;
+        }
+
+        .editor-hint {
+            font-size: 11px;
+            color: #7f879c;
+        }
+
+        button {
+            background: #8868e8;
+            color: white;
+            border: none;
+            padding: 12px 23px;
+            border-radius: 7px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #a087ff;
+            transform: translateY(-1px);
+        }
+
+        .result-panel {
+            margin-top: 25px;
+            background: #141824;
+            border: 1px solid #262b3c;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .issue-summary {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            padding: 22px 24px;
+        }
+
+        .issue-count {
+            background: #1b2030;
+            border: 1px solid #30364a;
+            padding: 18px;
+            border-radius: 9px;
+        }
+
+        .issue-count span {
+            display: block;
+            color: #9299ac;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .issue-count strong {
+            font-size: 25px;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .issue-list {
+            padding: 0 24px 24px;
+        }
+
+        .issue-card {
+            display: flex;
+            gap: 15px;
+            align-items: stretch;
+            background: #1b2030;
+            border: 1px solid #30364a;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .issue-indicator {
+            width: 4px;
+            background: #e5a34c;
+            flex-shrink: 0;
+        }
+
+        .issue-details {
+            padding: 15px 10px 15px 0;
+        }
+
+        .issue-type {
+            font-size: 10px;
+            letter-spacing: 1px;
+            color: #e5a34c;
+            font-weight: 700;
+        }
+
+        .issue-details p {
+            color: #d8dcec;
+            font-size: 13px;
+            margin-top: 8px;
+            line-height: 1.6;
+        }
+
+        .success-message {
+            background: #153128;
+            border: 1px solid #28634c;
+            padding: 22px;
+            border-radius: 9px;
+        }
+
+        .success-message h3 {
+            color: #69dca4;
+            margin-bottom: 8px;
+        }
+
+        .success-message p {
+            color: #a6cbbb;
+            font-size: 13px;
+        }
+
+        @media (max-width: 1100px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 950px) {
+            .sidebar {
+                width: 200px;
+            }
+
+            .main {
+                padding: 28px 22px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .nav-link {
+            flex: 1 1 auto;
+            justify-content: center;
+            white-space: nowrap;
+            }
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 18px;
+            }
+
+            .profile {
+            margin-top: 5px;
+            }
+
+            .editor-footer button {
+            width: 100%;
+            }
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+            }
+
+            .brand {
+                padding-bottom: 18px;
+            }
+
+            .sidebar nav {
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            .menu-label,
+            .sidebar-bottom {
+                display: none;
+            }
+
+            .nav-link {
+                margin: 3px;
+                padding: 9px;
+                font-size: 12px;
+            }
+
+            .main {
+                padding: 23px 15px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome h1 {
+                font-size: 25px;
+            }
+
+            .workspace-header,
+            .editor-footer {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .form-row {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            select {
+                width: 100%;
+            }
+
+            .issue-summary {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">Py<span>Inspect.</span></div>
+
+        <p class="menu-label">WORKSPACE</p>
+
+        <nav>
+            <a href="#" class="nav-link active">
+                <span class="nav-icon">▦</span> Dashboard
+            </a>
+
+            <a href="#analyzer" class="nav-link">
+                <span class="nav-icon">⌘</span> Code Analyzer
+            </a>
+
+            <a href="#results" class="nav-link">
+                <span class="nav-icon">◷</span> Analysis Results
+            </a>
+
+            <a href="/history/" class="nav-link">
+                <span class="nav-icon">▤</span> Reports
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>PyInspect v1.0</p>
+            <p>Developer Productivity Platform</p>
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div class="breadcrumb">
+                Workspace / <span>Dashboard</span>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">P</div>
+                <div>
+                    <p class="profile-name">Developer</p>
+                    <p class="profile-role">Workspace Account</p>
+                </div>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <h1>Code Intelligence Dashboard</h1>
+            <p>Inspect your code, identify quality issues and improve your development workflow.</p>
+        </section>
+
+        <!-- Dynamic Dashboard Statistics -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-title">Total Analyses</span>
+                    <span class="stat-icon">⌘</span>
+                </div>
+                <div class="stat-value">{{ total_analyses }}</div>
+                <p class="stat-note">Analyses saved in your history</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-title">Total Issues</span>
+                    <span class="stat-icon">⚠</span>
+                </div>
+                <div class="stat-value">{{ total_issues }}</div>
+                <p class="stat-note">Issues detected across all analyses</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-title">High Severity</span>
+                    <span class="stat-icon">!</span>
+                </div>
+                <div class="stat-value">{{ total_high }}</div>
+                <p class="stat-note">High-severity findings</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-title">Medium Severity</span>
+                    <span class="stat-icon">◈</span>
+                </div>
+                <div class="stat-value">{{ total_medium }}</div>
+                <p class="stat-note">Medium-severity findings</p>
+            </div>
+
+        </section>
+
+        <section class="workspace" id="analyzer">
+
+            <div class="workspace-header">
+                <div>
+                    <h2>Code Analysis Workspace</h2>
+                    <p>Submit your source code for a detailed quality inspection.</p>
+                </div>
+
+                <span class="status">● Engine Ready</span>
+            </div>
+
+            <div class="form-area">
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="form-row">
+                        <label for="language">Programming Language</label>
+
+                        <select name="language" id="language">
+                            <option value="python">Python</option>
+                            <option value="java">Java (Coming Soon)</option>
+                            <option value="javascript">JavaScript (Coming Soon)</option>
+                        </select>
+                    </div>
+
+                    <label for="code">Source Code</label>
+
+                    <br>
+
+                    <textarea
+                        name="code"
+                        id="code"
+                        placeholder="# Paste your Python code here...&#10;&#10;def example():&#10;    print('Hello PyInspect')"
+                        required></textarea>
+
+                    <div class="editor-footer">
+                        <p class="editor-hint">Static analysis · Python AST · Code quality inspection</p>
+
+                        <button type="submit">Run Analysis →</button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        
+{% if result %}
+<section class="result-panel" id="results">
+
+    <div class="workspace-header">
+        <div>
+            <h2>Analysis Report</h2>
+            <p>Code quality inspection results</p>
+        </div>
+
+        <span class="status">
+            {% if syntax_error %}
+                Syntax Error
+            {% elif issues %}
+                Issues Found
+            {% else %}
+                Completed
+            {% endif %}
+        </span>
+    </div>
+
+    {% if syntax_error %}
+
+        <div class="issue-list">
+            <div class="issue-card">
+                <div class="issue-details">
+                    <span class="issue-type">SYNTAX ERROR</span>
+                    <p>{{ result }}</p>
+                </div>
+            </div>
+        </div>
+
+    {% else %}
+
+        <div class="issue-summary">
+            <div class="issue-count">
+                <span>Total Issues Detected</span>
+                <strong>{{ issues|length }}</strong>
+            </div>
+
+            <div class="issue-count">
+                <span>Analysis Status</span>
+                <strong>
+                    {% if issues %}Review{% else %}Clean{% endif %}
+                </strong>
+            </div>
+        </div>
+
+        <div class="issue-list">
+            {% if issues %}
+                {% for issue in issues %}
+                <div class="issue-card">
+                    <div class="issue-indicator"></div>
+                    <div class="issue-details">
+                        <span class="issue-type">CODE QUALITY WARNING</span>
+                        <p>{{ issue }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="success-message">
+                    <h3>✓ No issues found!</h3>
+                    <p>Your code passed the implemented quality checks.</p>
+                </div>
+            {% endif %}
+        </div>
+
+    {% endif %}
+
+</section>
+{% endif %}
+
+    </main>
+
+</div>
+
+</body>
+</html>

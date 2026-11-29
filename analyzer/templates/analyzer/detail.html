@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PyInspect - Analysis Details</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #0b1020;
+            color: #e5e7eb;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        a {
+            color: #a78bfa;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            margin-bottom: 25px;
+        }
+
+        .panel {
+            background: #151e32;
+            border: 1px solid #263149;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 22px;
+        }
+
+        .panel h2 {
+            margin-bottom: 18px;
+        }
+
+        .code {
+            background: #080d19;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            color: #c4b5fd;
+            line-height: 1.7;
+        }
+
+        .issue {
+            background: #0b1222;
+            border: 1px solid #263149;
+            padding: 17px;
+            border-radius: 9px;
+            margin-bottom: 12px;
+        }
+
+        .issue-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .severity {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .high {
+            background: #451a1a;
+            color: #fca5a5;
+        }
+
+        .medium {
+            background: #422006;
+            color: #fcd34d;
+        }
+
+        .low {
+            background: #172554;
+            color: #93c5fd;
+        }
+
+        .issue p {
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .success {
+            color: #86efac;
+            background: #102b25;
+            padding: 20px;
+            border-radius: 9px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="/history/">← Back to Analysis History</a>
+
+    <h1>Analysis Details #{{ record.id }}</h1>
+
+    <p class="subtitle">
+        {{ record.language|title }} |
+        {{ record.created_at|date:"d M Y, h:i A" }}
+    </p>
+
+    <section class="panel">
+        <h2>Submitted Source Code</h2>
+
+        <pre class="code">{{ record.source_code }}</pre>
+    </section>
+
+    <section class="panel">
+
+        <h2>Analysis Findings</h2>
+
+        {% if issue_details %}
+
+            {% for issue in issue_details %}
+
+                <div class="issue">
+
+                    <div class="issue-header">
+                        <strong>Code Quality Finding</strong>
+
+                        <span class="severity {{ issue.severity|lower }}">
+                            {{ issue.severity }}
+                        </span>
+                    </div>
+
+                    <p>{{ issue.message }}</p>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="success">
+                ✓ No issues found! Your code passed the implemented checks.
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+</body>
+</html>
